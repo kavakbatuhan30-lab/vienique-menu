@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Vienique Le Bistro menu</title>
+<meta name="claude:search" content="A digital QR menu for a bistro, with breakfast, lunch, loaded fries, dinner, burgers and drinks in Dutch, French and English. Guests browse by category, open a dish to pick options and extras, and build a selection to show to the staff at their table. Deep burgundy with cream lettering, thin frames and dashed rules, like a printed menu card.">
+<meta name="description" content="Menukaart van Vienique Le Bistro, Abdijstraat 247, 2020 Antwerpen.">
+<meta name="theme-color" content="#34101a">
+<style>
+/* VOICE   occasion, hushed and elegant: the bistro's own menu card, not an app
+   IDEA    their printed burgundy menu pages, alive on the phone: framed cards, Italiana headings with a short rule, dashed dividers, cream tags
+   PICTURE the VIENIQUE lockup with "Le Bistro" sitting on the frame line, and a fine line drawing at the head of each menu page
+   COLOUR  wine ground with a darker vignette, cream ink, cream tag as the one filled accent; one fixed palette in every theme
+   TYPE    Italiana (their light high-contrast display serif) + Josefin Sans (their text face) + Sacramento for "Weetje"
+   LAYOUT  phone: lockup band, sticky page tabs + category chips, one framed card per page; 980px+: the card splits into two columns with a dashed rule */
+/*@FONTS@*/
+:root{color-scheme:dark;--bg:#45141e;--panel:#4b1620;--occl:#4b1620;--ink:#f6ece4;--ink2:rgba(246,236,228,.8);--ink3:rgba(246,236,228,.5);--hair:rgba(246,236,228,.2);--tag:#efe2d2;--tagink:#481521;--serif:'Italiana','Bodoni 72',Didot,Georgia,serif;--sans:'Josefin Sans',Futura,'Century Gothic','Avenir Next',system-ui,sans-serif;--script:'Sacramento','Snell Roundhand','Brush Script MT',cursive;--navh:106px}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:var(--navh)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(120% 75% at 50% 22%,#5b1d2a 0%,#48151f 55%,#2c0b13 100%)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--tag);outline-offset:3px}
+.serif{font-family:var(--serif);font-weight:400;-webkit-text-stroke:.012em currentColor}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* hero: lockup on the frame line */
+.hero{max-width:640px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 22px max(16px,env(safe-area-inset-left))}
+.top{display:flex;justify-content:flex-end;margin-bottom:10px}
+.lang{display:flex;gap:2px;border:1px solid var(--hair);border-radius:3px 15px 3px 15px;padding:3px}
+.lang button{background:none;border:0;min-width:46px;min-height:38px;padding:4px 10px 0;font-weight:600;font-size:14px;letter-spacing:.08em;color:var(--ink2);border-radius:2px 12px 2px 12px}
+.lang button[aria-pressed=true]{background:var(--tag);color:var(--tagink)}
+.mark{--lw:min(70vw,300px);position:relative;padding-top:calc(var(--lw)*.3587)}
+.mark>svg{position:absolute;top:0;left:50%;width:var(--lw);height:calc(var(--lw)*.4151);transform:translateX(-50%);color:var(--ink);animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.frame{position:relative;border:1.25px solid var(--ink);border-top:0;padding:30px 16px 22px;text-align:center}
+.frame::before,.frame::after{content:"";position:absolute;top:-1px;height:2px;background:var(--ink)}
+.frame::before{left:-1.25px;right:calc(50% + var(--lw)*.2799)}
+.frame::after{right:-1.25px;left:calc(50% + var(--lw)*.2799)}
+.wel{font-size:clamp(34px,10vw,44px);line-height:1.05;margin:2px 0 16px;text-wrap:balance}
+.svc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.svc button{background:none;border:1.25px solid var(--ink);border-radius:13px 3px 18px 3px;min-height:44px;padding:5px 15px 0;font-size:15px}
+.svc button.now{background:var(--tag);border-color:var(--tag);color:var(--tagink);font-weight:600}
+@keyframes rise{from{opacity:0;transform:translate(-50%,8px)}to{opacity:1;transform:translate(-50%,0)}}
+
+/* sticky navigation */
+.nav{position:sticky;top:0;z-index:20;background:rgba(50,13,21,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--hair);padding-top:env(safe-area-inset-top)}
+.navin{max-width:1080px;margin:0 auto;padding:8px max(12px,env(safe-area-inset-right)) 0 max(12px,env(safe-area-inset-left))}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tab{background:none;border:1px solid var(--hair);border-radius:3px 14px 3px 14px;min-height:44px;padding:4px 6px 0;font-weight:600;font-size:14px;line-height:1.15;text-wrap:balance}
+.tab[aria-current=true]{background:var(--tag);border-color:var(--tag);color:var(--tagink)}
+.chips{position:relative;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none;margin:2px -6px 0;padding:0 6px 2px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;position:relative;background:none;border:0;min-height:44px;padding:4px 11px 0;font-size:15px;color:var(--ink2);white-space:nowrap}
+.chip[aria-current=true]{color:var(--ink)}
+.chip[aria-current=true]::after{content:"";position:absolute;left:26%;right:26%;bottom:7px;height:1.5px;background:var(--ink)}
+
+/* menu pages, framed like the print */
+.wrap{max-width:640px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-right)) 8px max(12px,env(safe-area-inset-left))}
+.page{padding-top:42px;scroll-margin-top:var(--navh)}
+.pt{margin:0 0 16px;padding-left:.36em;text-align:center;font-weight:300;font-size:15px;line-height:1.7;letter-spacing:.36em;text-transform:uppercase;text-wrap:balance}
+.card{--sw:150px;background:var(--panel);padding:10px 10px calc(var(--sw)*.0564 + 12px);box-shadow:0 26px 50px -30px rgba(8,0,3,.95)}
+.in{position:relative;border:1.25px solid var(--ink);border-bottom:0;padding:20px clamp(14px,4.2vw,28px) calc(var(--sw)*.3587 + 22px)}
+.in::before,.in::after{content:"";position:absolute;bottom:-1px;height:2px;background:var(--ink)}
+.in::before{left:-1.25px;right:calc(50% + var(--sw)*.2799)}
+.in::after{right:-1.25px;left:calc(50% + var(--sw)*.2799)}
+.sig{position:absolute;left:50%;bottom:calc(var(--sw)*-.0564);width:var(--sw);height:calc(var(--sw)*.4151);transform:translateX(-50%);color:var(--ink)}
+.art{display:block;width:132px;height:99px;margin:0 auto 6px;color:var(--ink)}
+.cat{scroll-margin-top:calc(var(--navh) + 10px)}
+.h{margin:0 0 14px;text-align:center;font-size:clamp(32px,9vw,40px);line-height:1.12}
+.h span{display:inline-block;position:relative;padding:0 .04em 9px}
+.h span::after{content:"";position:absolute;left:27%;right:27%;bottom:0;height:1.5px;background:var(--ink)}
+.items{list-style:none;margin:0;padding:0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 40px;gap:8px;align-items:start}
+.open{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;background:none;border:0;padding:9px 0 8px;text-align:left}
+.open:active{opacity:.7}
+.nm{font-weight:600;font-size:17.5px;line-height:1.25}
+.pr{font-weight:600;font-size:17.5px;line-height:1.25;white-space:nowrap;text-align:right}
+.ds,.nt,.op{grid-column:1/-1;font-size:14.5px;line-height:1.4;color:var(--ink2)}
+.ds{margin-top:3px}
+.nt,.op{font-style:italic;font-size:14px}
+.op b{font-weight:700;color:var(--ink)}
+.add{position:relative;width:40px;height:40px;margin-top:5px;border:1px solid var(--ink3);border-radius:50%;background:none;display:grid;place-items:center}
+.add svg{width:14px;height:14px}
+.add:active{background:var(--tag);color:var(--tagink)}
+.add[data-n]::after{content:attr(data-n);position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:3px 5px 0;border-radius:10px;background:var(--tag);color:var(--tagink);font-size:11.5px;font-weight:700;line-height:16px;text-align:center}
+.cmp .open{padding:6px 0 5px}
+.cmp .add{width:36px;height:36px;margin-top:2px}
+.cmp .add::before{content:"";position:absolute;inset:-5px}
+.win{display:block;width:fit-content;max-width:100%;margin:18px auto 2px;padding:9px 20px 5px;border:1.25px solid var(--ink);border-radius:14px 3px 22px 3px;text-align:center;font-size:16px}
+.tag{display:block;width:fit-content;max-width:100%;margin:16px auto 0;padding:8px 22px 4px;background:var(--tag);color:var(--tagink);border-radius:3px 18px 3px 18px;font-size:14.5px;text-align:center}
+.tag i{font-weight:300}
+.tag b{font-weight:600}
+.foot{margin:14px 0 0;text-align:center;font-style:italic;font-size:15px}
+.foot b{font-weight:700}
+.xg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5em),1fr));gap:14px 10px;margin-top:16px;text-align:center;font-size:14.5px;line-height:1.4}
+.xg.one{grid-template-columns:minmax(0,1fr)}
+.xg b{display:block;font-weight:600}
+.xg span{display:block;color:var(--ink2)}
+.rule{height:1.5px;margin:30px 4px;background:repeating-linear-gradient(90deg,var(--ink3) 0 9px,transparent 9px 15px)}
+.box{padding:22px 16px 10px;border:1.25px dashed var(--ink3)}
+.weet{position:relative;margin:34px 6px 4px;padding:26px 18px 12px;border:1.25px dashed var(--ink3);font-size:14.5px;line-height:1.45;color:var(--ink2)}
+.weet b{position:absolute;top:-26px;left:12px;padding:0 8px;background:var(--panel);font:400 40px/1 var(--script);color:var(--ink)}
+.weet p{margin:0 0 8px}
+.des{text-align:center}
+.des p{max-width:30ch;margin:0 auto;color:var(--ink2)}
+@media (min-width:980px){
+.wrap{max-width:1080px}
+.hero{max-width:700px}
+.in{columns:2;column-gap:60px;column-rule:1.25px dashed var(--ink3);padding-left:36px;padding-right:36px}
+.cat{break-inside:avoid;padding-bottom:36px}
+.rule{display:none}
+.art{width:150px;height:112px}
+}
+
+/* footer */
+.ft{max-width:640px;margin:0 auto;padding:40px 20px calc(120px + env(safe-area-inset-bottom));text-align:center;color:var(--ink2);font-size:15px}
+.ft svg{display:block;width:130px;height:54px;margin:0 auto 16px;color:var(--ink)}
+.ft p{margin:4px 0}
+.ft a{color:inherit;text-underline-offset:3px}
+.ft .cr{margin-top:20px;font-size:13px;letter-spacing:.04em;color:var(--ink3)}
+
+/* sheets: dish detail and selection */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(18,3,7,.6);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
+.scrim.on{opacity:1;visibility:visible}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;max-width:620px;max-height:90svh;margin:0 auto;overflow-y:auto;overscroll-behavior:contain;background:var(--panel);border-top:1.25px solid var(--ink);border-radius:4px 28px 0 0;padding:12px max(20px,env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));transform:translateY(104%);visibility:hidden;transition:transform .34s cubic-bezier(.2,.8,.2,1),visibility .34s}
+.sheet.on{transform:none;visibility:visible}
+.grab{width:44px;height:4px;margin:0 auto 6px;border-radius:2px;background:var(--ink3)}
+.x{position:absolute;top:8px;right:10px;width:44px;height:44px;border:0;background:none;display:grid;place-items:center}
+.x svg{width:18px;height:18px}
+.sh-img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin:8px 0 6px;border-radius:3px 22px 3px 22px}
+.sh-n{margin:12px 48px 4px 0;font-size:clamp(30px,8.4vw,38px);line-height:1.08;text-wrap:balance}
+.sh-p{font-weight:600;font-size:19px}
+.sh-d{margin:10px 0 0;color:var(--ink2)}
+.sh-s{margin:4px 0 0;font-style:italic;font-size:15px;color:var(--ink2)}
+.sh-w{margin:14px 0 0;padding:9px 14px 5px;border:1.25px solid var(--ink);border-radius:14px 3px 22px 3px;font-size:15px}
+.grp{margin:20px 0 0;padding:0;border:0}
+.grp legend{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;padding:0;margin-bottom:4px;font-weight:700;font-style:italic;font-size:15.5px}
+.grp legend small{font-weight:400;font-size:14px;color:var(--ink3)}
+.grp.need legend small{color:var(--tag);font-weight:700}
+.opt{display:flex;align-items:center;gap:12px;min-height:48px;padding:3px 2px 0;border-bottom:1px solid var(--hair);cursor:pointer}
+.opt input{position:absolute;width:1px;height:1px;opacity:0}
+.opt i{flex:none;display:grid;place-items:center;width:21px;height:21px;margin-top:-3px;border:1.25px solid var(--ink2);border-radius:50%}
+.opt input[type=checkbox]+i{border-radius:3px 9px 3px 9px}
+.opt input:checked+i{background:var(--tag);border-color:var(--tag)}
+.opt input[type=radio]:checked+i::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--tagink)}
+.opt input[type=checkbox]:checked+i::after{content:"";width:9px;height:5px;margin-top:-2px;border-left:2px solid var(--tagink);border-bottom:2px solid var(--tagink);transform:rotate(-45deg)}
+.opt input:focus-visible+i{outline:2px solid var(--tag);outline-offset:2px}
+.opt span{flex:1;font-size:16px}
+.opt em{font-style:normal;font-size:15px;color:var(--ink2)}
+.memo{margin-top:20px}
+.memo label{display:block;margin-bottom:2px;font-weight:700;font-style:italic;font-size:15.5px}
+.memo input{width:100%;padding:10px 2px 6px;border:0;border-bottom:1.25px solid var(--ink3);border-radius:0;background:transparent;color:var(--ink);font:16px var(--sans)}
+.memo input::placeholder{color:var(--ink3)}
+.memo input:focus{outline:none;border-bottom-color:var(--ink)}
+.act{display:flex;gap:12px;align-items:center;margin-top:22px}
+.step{display:flex;align-items:center;border:1.25px solid var(--ink3);border-radius:3px 16px 3px 16px}
+.step button{display:grid;place-items:center;width:44px;height:48px;border:0;background:none}
+.step svg{width:14px;height:14px}
+.step output{min-width:22px;padding-top:3px;text-align:center;font-weight:600;font-size:17px}
+.step.sm button{width:38px;height:38px}
+.cta{flex:1;display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:52px;padding:4px 18px 0;border:0;border-radius:3px 20px 3px 20px;background:var(--tag);color:var(--tagink);font-weight:600;font-size:16.5px}
+.cta[aria-disabled=true]{opacity:.65;justify-content:center}
+.cta:disabled{opacity:.45;cursor:default}
+.ghost{min-height:52px;padding:4px 16px 0;border:1px solid var(--hair);border-radius:3px 16px 3px 16px;background:none;font-weight:600}
+.sel-h{margin:12px 48px 2px 0;font-size:36px;line-height:1.1}
+.hint{margin:0;color:var(--ink2);font-size:15px}
+.tbl{margin:18px 0 4px}
+.tbl b{display:block;margin-bottom:8px;font-weight:700;font-style:italic;font-size:15.5px}
+.tgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.tgrid button{min-height:44px;padding-top:4px;border:1px solid var(--hair);border-radius:3px 12px 3px 12px;background:none;font-weight:600;font-size:16px}
+.tgrid button[aria-pressed=true]{background:var(--tag);border-color:var(--tag);color:var(--tagink)}
+.lines{list-style:none;margin:14px 0 0;padding:0}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start;padding:12px 0;border-bottom:1px dashed var(--ink3)}
+.ln-n{font-weight:600;font-size:16.5px;line-height:1.3}
+.ln-o{margin-top:2px;font-style:italic;font-size:14px;color:var(--ink2)}
+.ln-r{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.ln-p{font-weight:600;white-space:nowrap}
+.empty{padding:22px 0 8px;text-align:center;color:var(--ink2)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;margin:16px 0 2px;font-weight:600;font-size:18px}
+.tot span+span{font-size:22px;white-space:nowrap}
+.no{margin:4px 0 0;font-size:13.5px;color:var(--ink3)}
+
+/* staff view, cream like the menu tags */
+.staff{position:fixed;inset:0;z-index:60;display:none;overflow-y:auto;background:#f4ebe1;color:#3a111a;padding:calc(18px + env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) calc(28px + env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left))}
+.staff.on{display:block}
+.st-in{max-width:560px;margin:0 auto}
+.st-top{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.st-top svg{width:112px;height:47px;color:#4a1620}
+.st-k{font-size:14px;letter-spacing:.06em;color:#7a4450}
+.st-t{margin:18px 0 2px;font-size:clamp(56px,18vw,86px);line-height:1}
+.st-m{font-size:15px;color:#7a4450}
+.st-l{list-style:none;margin:18px 0 0;padding:0;border-top:1.5px solid #3a111a}
+.st-l li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2px 14px;padding:14px 0;border-bottom:1px dashed rgba(58,17,26,.45)}
+.st-q{font-weight:700;font-size:24px;line-height:1.1}
+.st-n{font-weight:600;font-size:19px;line-height:1.25}
+.st-o{grid-column:2/4;font-style:italic;font-size:15.5px;color:#6b3a45}
+.st-p{font-weight:600;white-space:nowrap;padding-top:2px}
+.st-tot{display:flex;justify-content:space-between;margin:18px 0 22px;font-weight:700;font-size:22px}
+.st-b{width:100%;min-height:52px;padding-top:4px;border:1.5px solid #3a111a;border-radius:3px 20px 3px 20px;background:none;color:#3a111a;font-weight:600;font-size:16.5px}
+
+/* selection bar and toast */
+.bar{position:fixed;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:calc(12px + env(safe-area-inset-bottom));z-index:30;max-width:560px;min-height:58px;margin:0 auto;display:flex;align-items:center;gap:12px;padding:4px 18px 0;border:0;border-radius:4px 24px 4px 24px;background:var(--tag);color:var(--tagink);box-shadow:0 14px 30px -12px rgba(8,0,3,.8);transform:translateY(170%);transition:transform .32s cubic-bezier(.2,.8,.2,1)}
+.bar.on{transform:none}
+.bar .c{min-width:26px;height:26px;padding:4px 7px 0;border-radius:13px;background:var(--tagink);color:var(--tag);font-weight:700;font-size:14px;line-height:19px}
+.bar .l{flex:1;text-align:left;font-weight:600;font-size:16.5px}
+.bar .t{font-weight:700;font-size:16.5px;white-space:nowrap}
+.toast{position:fixed;left:50%;bottom:calc(86px + env(safe-area-inset-bottom));z-index:35;max-width:calc(100vw - 32px);padding:9px 18px 5px;border-radius:3px 16px 3px 16px;background:var(--ink);color:var(--tagink);font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;pointer-events:none;transform:translate(-50%,12px);transition:opacity .2s,transform .2s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<!--@SPRITE@-->
+
+<header class="hero">
+  <div class="top">
+    <div class="lang" role="group" aria-label="Taal" data-ta="langA">
+      <button type="button" data-l="nl" aria-pressed="true">NL</button><button type="button" data-l="fr" aria-pressed="false">FR</button><button type="button" data-l="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+  <div class="mark">
+    <svg viewBox="0 0 142 58.94" role="img" aria-label="Vienique Le Bistro"><use href="#logo"/></svg>
+    <div class="frame">
+      <p class="wel serif" id="wel">Welkom</p>
+      <div class="svc">
+        <button type="button" id="svcAm" data-j="breakfast" data-t="am">Ontbijt tot 14:00</button>
+        <button type="button" id="svcPm" data-j="diner" data-t="pm">Diner vanaf 16:00</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<nav class="nav" id="nav" aria-label="Menukaart" data-ta="navA">
+  <div class="navin"><div class="tabs" id="tabs"></div><div class="chips" id="chips"></div></div>
+</nav>
+
+<main class="wrap" id="menu"></main>
+
+<footer class="ft">
+  <svg viewBox="0 0 142 58.94" aria-hidden="true"><use href="#logo"/></svg>
+  <p>Abdijstraat 247 · 2020 Antwerpen</p>
+  <p><a href="tel:+3237773391">03 777 33 91</a></p>
+  <p data-t="allergy">Allergieën of vragen? Onze bediening helpt u graag.</p>
+  <p class="cr" data-t="credit">Digitale kaart · Ishrak Studio</p>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+
+<section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shName" aria-hidden="true">
+  <div class="grab" aria-hidden="true"></div>
+  <button class="x" type="button" data-close data-ta="close" aria-label="Sluiten"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  <div id="shBody"></div>
+  <div class="act">
+    <div class="step">
+      <button type="button" id="shMinus" data-ta="less" aria-label="Eén minder"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+      <output id="shQ">1</output>
+      <button type="button" id="shPlus" data-ta="more" aria-label="Eén meer"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+    </div>
+    <button class="cta" type="button" id="shAdd"></button>
+  </div>
+</section>
+
+<section class="sheet" id="sel" role="dialog" aria-modal="true" aria-labelledby="selH" aria-hidden="true">
+  <div class="grab" aria-hidden="true"></div>
+  <button class="x" type="button" data-close data-ta="close" aria-label="Sluiten"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 2l14 14M16 2L2 16" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
+  <h2 class="sel-h serif" id="selH" data-t="sel">Mijn selectie</h2>
+  <p class="hint" data-t="selHint">Stel uw keuze samen en toon ze aan de bediening.</p>
+  <div class="tbl"><b data-t="pickTable">Uw tafel</b><div class="tgrid" id="tgrid"></div></div>
+  <ul class="lines" id="lines"></ul>
+  <div class="tot"><span data-t="total">Totaal</span><span id="selTot">€ 0.00</span></div>
+  <p class="no" data-t="noOrder">Dit is geen bestelling: er wordt niets doorgestuurd.</p>
+  <div class="act">
+    <button class="ghost" type="button" id="selClear" data-t="clear">Leegmaken</button>
+    <button class="cta" type="button" id="selShow"><span data-t="show">Toon aan de bediening</span><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</section>
+
+<section class="staff" id="staff" role="dialog" aria-modal="true" aria-labelledby="stT" aria-hidden="true">
+  <div class="st-in">
+    <div class="st-top"><svg viewBox="0 0 142 58.94" aria-hidden="true"><use href="#logo"/></svg><span class="st-k">Voor de bediening</span></div>
+    <h2 class="st-t serif" id="stT">Tafel</h2>
+    <div class="st-m" id="stM"></div>
+    <ul class="st-l" id="stL"></ul>
+    <div class="st-tot"><span>Totaal</span><span id="stTot"></span></div>
+    <button class="st-b" type="button" id="stBack" data-t="back">Terug</button>
+  </div>
+</section>
+
+<button class="bar" type="button" id="bar" aria-haspopup="dialog"><span class="c" id="barC">0</span><span class="l" data-t="sel">Mijn selectie</span><span class="t" id="barT">€ 0.00</span></button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const T=(nl,fr,en)=>({nl,fr:fr||nl,en:en||nl});
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const num=n=>String(Math.round(n*100)/100);
+const eur=n=>'€ '+n.toFixed(2);
+const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const PLUS='<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>';
+
+const UI={
+nl:{wel:'Welkom',welT:'Welkom aan tafel {n}',am:'Ontbijt tot 14:00',pm:'Diner vanaf 16:00',note_am:'Ontbijt is beschikbaar tot 14:00.',note_pm:'Diner is beschikbaar vanaf 16:00.',choice:'Keuze uit',optional:'Optioneel',pickOne:'kies één',pickMax:'optioneel, één keuze',add:'Toevoegen',addTo:'Toevoegen aan mijn selectie',makeChoice:'Maak eerst een keuze',memo:'Opmerking',memoPh:'bv. zonder ui',sel:'Mijn selectie',selHint:'Stel uw keuze samen en toon ze aan de bediening.',empty:'Uw selectie is nog leeg. Tik op + bij een gerecht.',noOrder:'Dit is geen bestelling: er wordt niets doorgestuurd.',pickTable:'Uw tafel',total:'Totaal',show:'Toon aan de bediening',clear:'Leegmaken',clearSure:'Zeker? Tik nog eens',back:'Terug',close:'Sluiten',added:'Toegevoegd',less:'Eén minder',more:'Eén meer',langA:'Taal',navA:'Menukaart',allergy:'Allergieën of vragen? Onze bediening helpt u graag.',credit:'Digitale kaart · Ishrak Studio',weetje:'Weetje',weetT:['Wist u dat Vienique in 2020 als één van de eersten loaded fries introduceerde?','Sindsdien uitgegroeid tot een van onze meest geliefde klassiekers.'],dessertH:'Dessert?',dessertC:'Dessert',dessertP:'Vraag naar de bediening voor onze overheerlijke dagmogelijkheden.'},
+fr:{wel:'Bienvenue',welT:'Bienvenue à la table {n}',am:'Petit-déj jusqu’à 14h',pm:'Dîner dès 16h',note_am:'Le petit-déjeuner est servi jusqu’à 14h00.',note_pm:'Le dîner est servi à partir de 16h00.',choice:'Au choix',optional:'En option',pickOne:'choisissez-en un',pickMax:'en option, un seul choix',add:'Ajouter',addTo:'Ajouter à ma sélection',makeChoice:'Faites d’abord un choix',memo:'Remarque',memoPh:'p. ex. sans oignon',sel:'Ma sélection',selHint:'Composez votre choix et montrez-le à notre équipe.',empty:'Votre sélection est vide. Touchez + à côté d’un plat.',noOrder:'Ceci n’est pas une commande : rien n’est envoyé.',pickTable:'Votre table',total:'Total',show:'Montrer à l’équipe',clear:'Vider',clearSure:'Sûr ? Touchez encore',back:'Retour',close:'Fermer',added:'Ajouté',less:'Un de moins',more:'Un de plus',langA:'Langue',navA:'Carte',allergy:'Allergies ou questions ? Notre équipe vous aide volontiers.',credit:'Carte digitale · Ishrak Studio',weetje:'Le saviez-vous ?',weetT:['Vienique a été parmi les premiers à proposer des loaded fries, dès 2020.','Elles sont depuis devenues l’un de nos classiques les plus appréciés.'],dessertH:'Un dessert ?',dessertC:'Dessert',dessertP:'Demandez à notre équipe les délicieux desserts du jour.'},
+en:{wel:'Welcome',welT:'Welcome to table {n}',am:'Breakfast until 14:00',pm:'Dinner from 16:00',note_am:'Breakfast is served until 14:00.',note_pm:'Dinner is served from 16:00.',choice:'Choice of',optional:'Optional',pickOne:'choose one',pickMax:'optional, pick one',add:'Add',addTo:'Add to my selection',makeChoice:'Make a choice first',memo:'Note',memoPh:'e.g. no onion',sel:'My selection',selHint:'Put your choice together and show it to our staff.',empty:'Your selection is empty. Tap + next to a dish.',noOrder:'This isn’t an order: nothing is sent.',pickTable:'Your table',total:'Total',show:'Show to staff',clear:'Clear',clearSure:'Sure? Tap again',back:'Back',close:'Close',added:'Added',less:'One less',more:'One more',langA:'Language',navA:'Menu',allergy:'Allergies or questions? Our staff are happy to help.',credit:'Digital menu · Ishrak Studio',weetje:'Did you know?',weetT:['Vienique was one of the first to bring loaded fries to the menu, back in 2020.','They have since become one of our best-loved classics.'],dessertH:'Dessert?',dessertC:'Dessert',dessertP:'Ask our staff about today’s delicious desserts.'}
+};
+
+/* option groups: t = one (required) | max1 (optional, one) | multi */
+const CH=T('Keuze uit','Au choix','Choice of'),OP=T('Optioneel','En option','Optional');
+const G={
+ijs:{t:'multi',l:OP,o:[{id:'ijs',l:T('Bolletje vanille-ijs','Boule de glace vanille','Scoop of vanilla ice cream'),p:1.5}]},
+kaas:{t:'multi',l:OP,o:[{id:'kaas',l:T('Kaas','Fromage','Cheese'),p:1}]},
+rf:{t:'one',l:CH,o:[{id:'rijst',l:T('Rijst','Riz','Rice')},{id:'friet',l:T('Friet','Frites','Fries')}]},
+pasta:{t:'one',l:CH,o:[{id:'penne',l:T('Penne')},{id:'tagl',l:T('Tagliatelle')}]},
+garn:{t:'multi',l:OP,o:[{id:'garn',l:T('Garnalen','Crevettes','Shrimps'),p:1.5}]},
+kip:{t:'one',l:CH,o:[{id:'gebr',l:T('Gebraden kipfilet','Filet de poulet rôti','Roast chicken breast')},{id:'krok',l:T('Krokante kipfilet','Filet de poulet croustillant','Crispy chicken breast')}]},
+lf:{t:'multi',l:OP,o:[{id:'zoet',l:T('Zoete friet','Frites de patate douce','Sweet potato fries'),p:1.5},{id:'mix',l:T('Mix vlees','Mix de viandes','Mixed meat'),p:1}]},
+zoet:{t:'multi',l:OP,o:[{id:'zoet',l:T('Zoete friet','Frites de patate douce','Sweet potato fries'),p:1.5}]},
+rb:{t:'multi',l:OP,o:[{id:'rb',l:T('Red Bull'),p:3}]},
+eier:{t:'one',hide:1,l:T('Eieren','Œufs','Eggs'),o:[{id:'spieg',l:T('Spiegeleieren','Œufs au plat','Fried eggs')},{id:'roer',l:T('Roerei','Œufs brouillés','Scrambled eggs')}]},
+warm:{t:'one',hide:1,l:T('Koffie of thee','Café ou thé','Coffee or tea'),o:[{id:'koffie',l:T('Koffie','Café','Coffee')},{id:'thee',l:T('Thee','Thé','Tea')}]},
+sir:{t:'max1',pre:1,l:T('Siroop','Sirop','Syrup'),o:[{id:'van',l:T('vanille','vanille','vanilla'),p:.5},{id:'kar',l:T('karamel','caramel','caramel'),p:.5}]},
+hav:{t:'multi',pre:1,l:T('Melk','Lait','Milk'),o:[{id:'hav',l:T('havermelk','lait d’avoine','oat milk'),p:1}]},
+shot:{t:'multi',pre:1,nc:1,l:T('Extra shot','Shot en plus','Extra shot'),o:[{id:'shot',l:T('espresso'),p:1}]},
+melk:{t:'max1',pre:1,l:T('Melk','Lait','Milk'),o:[{id:'kok',l:T('kokos','coco','coconut'),p:1},{id:'hav',l:T('haver','avoine','oat'),p:1},{id:'van',l:T('vanille','vanille','vanilla'),p:1}]},
+smaak:{t:'max1',pre:1,l:T('Smaak','Saveur','Flavour'),o:[{id:'van',l:T('vanille','vanille','vanilla'),p:.5},{id:'kar',l:T('karamel','caramel','caramel'),p:.5},{id:'aard',l:T('aardbei','fraise','strawberry'),p:.5},{id:'mango',l:T('mango','mangue','mango'),p:.5},{id:'wc',l:T('witte choco','chocolat blanc','white choc'),p:.5},{id:'pas',l:T('passievrucht','fruit de la passion','passion fruit'),p:.5}]}
+};
+
+const DS=T('Wordt geserveerd met desembrood.','Servi avec du pain au levain.','Served with sourdough bread.');
+const CR=T('Geserveerd met chips.','Servi avec des chips.','Served with crisps.');
+const BF=T('Geserveerd met boerenfrites.','Servi avec des frites rustiques.','Served with rustic fries.');
+const KS=T('Wordt geserveerd met koolsla.','Servi avec du coleslaw.','Served with coleslaw.');
+const PIST=T('Pistachecrème, pistachenoten, seizoensfruit, witte chocolade en zoete roomcrème.','Crème de pistache, pistaches, fruits de saison, chocolat blanc et crème douce.','Pistachio cream, pistachios, seasonal fruit, white chocolate and sweet cream.');
+
+/* the menu, as printed (img: add a photo path or data URI per dish) */
+const PAGES=[
+{id:'ontbijt',art:'pancakes',t:T('Ontbijt & Lunch','Petit-déjeuner & Lunch','Breakfast & Lunch'),tab:T('Ontbijt & lunch','Petit-déj & lunch','Breakfast & lunch'),cats:[
+ {id:'breakfast',win:'am',h:T('Breakfast','Petit-déjeuner','Breakfast'),items:[
+  {id:'marok',n:T('Marokkaans ontbijt','Petit-déjeuner marocain','Moroccan breakfast'),p:15.5,g:['eier','warm'],d:T('2 spiegeleieren of roerei, croissant, msemen, kaas, kipfilet, olijven, vers brood & smeersels. Geserveerd met jus d’orange en koffie of thee naar keuze.','2 œufs au plat ou brouillés, croissant, msemen, fromage, filet de poulet, olives, pain frais & tartinades. Servi avec un jus d’orange et un café ou un thé au choix.','2 fried or scrambled eggs, croissant, msemen, cheese, chicken breast, olives, fresh bread & spreads. Served with orange juice and coffee or tea of your choice.')},
+  {id:'plateau',n:T('Vienique ontbijtplateau','Plateau petit-déjeuner Vienique','Vienique breakfast platter'),p:16.5,g:['warm'],d:T('Desembrood met smashed avocado en scrambled eggs, yoghurt met granola, croissant met boter en jam. Jus d’orange en koffie of thee naar keuze.','Pain au levain avec avocat écrasé et œufs brouillés, yaourt au granola, croissant avec beurre et confiture. Jus d’orange et café ou thé au choix.','Sourdough with smashed avocado and scrambled eggs, yoghurt with granola, croissant with butter and jam. Orange juice and coffee or tea of your choice.')},
+  {id:'granola',n:T('Yoghurt granola','Yaourt granola','Yoghurt granola'),p:10.5,d:T('Yoghurt, honing, granola en seizoensfruit.','Yaourt, miel, granola et fruits de saison.','Yoghurt, honey, granola and seasonal fruit.')}]},
+ {id:'eggs',win:'am',note:'am',h:T('Eggs','Œufs','Eggs'),items:[
+  {id:'avoegg',n:T('Avocado toast scrambled eggs','Avocado toast œufs brouillés','Avocado toast scrambled eggs'),p:12.5,s:DS,d:T('Smashed avocado met scrambled eggs, feta en cherrytomaatjes.','Avocat écrasé, œufs brouillés, feta et tomates cerises.','Smashed avocado with scrambled eggs, feta and cherry tomatoes.')},
+  {id:'truffle',n:T('Truffle eggs','Œufs à la truffe','Truffle eggs'),p:13.5,s:DS,d:T('Scrambled eggs, geroerd in melk. Parmezaanse kaas & truffelmayo.','Œufs brouillés au lait, parmesan & mayo à la truffe.','Scrambled eggs stirred with milk, Parmesan & truffle mayo.')},
+  {id:'spinach',n:T('Spinach feta omelet','Omelette épinards feta','Spinach feta omelette'),p:10.5,s:DS,d:T('Omelet met feta en spinazie.','Omelette à la feta et aux épinards.','Omelette with feta and spinach.')},
+  {id:'boeren',n:T('Boerenomelet','Omelette paysanne','Farmer’s omelette'),p:10.5,s:DS,g:['kaas'],d:T('Omelet met ui, paprika en champignons.','Omelette aux oignons, poivrons et champignons.','Omelette with onion, bell pepper and mushrooms.')}]},
+ {id:'ftoast',g:['ijs'],gd:'tag',h:T('French toast','Pain perdu','French toast'),items:[
+  {id:'ft-nut',n:T('French toast – Nutella & salted caramel','Pain perdu – Nutella & caramel salé','French toast – Nutella & salted caramel'),p:12.5,d:T('Nutella, salted caramel, seizoensfruit en zoete roomcrème.','Nutella, caramel au beurre salé, fruits de saison et crème douce.','Nutella, salted caramel, seasonal fruit and sweet cream.')},
+  {id:'ft-pist',n:T('French toast – Pistachio','Pain perdu – Pistache','French toast – Pistachio'),p:13.5,d:PIST}]},
+ {id:'american',g:['ijs'],gd:'tag',h:T('American Pancakes'),items:[
+  {id:'ap-nut',n:T('American pancakes – Nutella hazelnut','American pancakes – Nutella noisette','American pancakes – Nutella hazelnut'),p:12.5,d:T('Nutella, hazelnoten en seizoensfruit.','Nutella, noisettes et fruits de saison.','Nutella, hazelnuts and seasonal fruit.')},
+  {id:'ap-car',n:T('American pancakes – Salted caramel','American pancakes – Caramel salé','American pancakes – Salted caramel'),p:11.5,d:T('Salted caramel, blauwe bessen, gekarameliseerde banaan en zoete roomcrème.','Caramel au beurre salé, myrtilles, banane caramélisée et crème douce.','Salted caramel, blueberries, caramelised banana and sweet cream.')},
+  {id:'ap-pist',n:T('American pancakes – Pistachio','American pancakes – Pistache','American pancakes – Pistachio'),p:13.5,d:PIST},
+  {id:'ap-kids',n:T('Kids Pancake','Pancake enfant','Kids pancake'),p:8,d:T('Nutella met aardbei & poedersuiker.','Nutella, fraise & sucre impalpable.','Nutella with strawberry & icing sugar.')}]},
+ {id:'crepes',g:['ijs'],gd:'tag',h:T('Pannenkoeken','Crêpes','Crêpes'),items:[
+  {id:'pk-sug',n:T('Pannenkoek brown sugar','Crêpe cassonade','Crêpe – brown sugar'),p:7.5,d:T('Pannenkoek, getopt met bruine suiker.','Crêpe garnie de cassonade.','Crêpe topped with brown sugar.')},
+  {id:'pk-nut',n:T('Pannenkoek Nutella strawberry','Crêpe Nutella fraises','Crêpe – Nutella strawberry'),p:9,d:T('Pannenkoek, getopt met Nutella en aardbeien.','Crêpe garnie de Nutella et de fraises.','Crêpe topped with Nutella and strawberries.')},
+  {id:'pk-wc',n:T('Pannenkoek white choco-strawberry','Crêpe chocolat blanc fraises','Crêpe – white choc strawberry'),p:9.5,d:T('Pannenkoek, getopt met witte chocolade en aardbeien.','Crêpe garnie de chocolat blanc et de fraises.','Crêpe topped with white chocolate and strawberries.')}]},
+ {id:'supp',box:1,h:T('Supplementen','Suppléments','Extras'),items:[
+  {id:'s-ei',n:T('Eieren','Œufs','Eggs'),p:1.5},
+  {id:'s-kaas',n:T('Jong belegen kaas','Fromage jeune','Young cheese'),p:1.5},
+  {id:'s-avo',n:T('Smashed avocado','Avocat écrasé','Smashed avocado'),p:2.5},
+  {id:'s-crois',n:T('Croissant'),p:3},
+  {id:'s-saus',n:T('Sauzen','Sauces','Sauces'),p:1}]},
+ {id:'lunch',h:T('Lunch'),items:[
+  {id:'avochk',n:T('Avocado toast chicken','Avocado toast poulet','Avocado toast chicken'),p:13.5,d:T('Desembrood met smashed avocado, kipfilet, gekarameliseerde ui, cherrytomaatjes en sriracha mayo.','Pain au levain, avocat écrasé, filet de poulet, oignons caramélisés, tomates cerises et mayo sriracha.','Sourdough with smashed avocado, chicken breast, caramelised onion, cherry tomatoes and sriracha mayo.')},
+  {id:'soy',n:T('Soy chicken sandwich','Sandwich poulet soja','Soy chicken sandwich'),p:14,d:T('Soya kipfilet, gekarameliseerde ui & truffelmayo in een ciabatta.','Filet de poulet au soja, oignons caramélisés & mayo à la truffe dans une ciabatta.','Soy chicken breast, caramelised onion & truffle mayo in a ciabatta.')},
+  {id:'steaksw',n:T('Steak sandwich','Sandwich steak','Steak sandwich'),p:15.5,d:T('Steak, gekarameliseerde ui, rucola, Parmezaanse kaas, pijnboompitten, truffelmayo in een ciabatta.','Steak, oignons caramélisés, roquette, parmesan, pignons de pin, mayo à la truffe dans une ciabatta.','Steak, caramelised onion, rocket, Parmesan, pine nuts, truffle mayo in a ciabatta.')},
+  {id:'shrimpsw',n:T('Creamy shrimp sandwich','Sandwich crevettes crémeux','Creamy shrimp sandwich'),p:14.5,d:T('Knoflookboter met tomatenroomsaus, gesmolten jonge kaas met garnalen in een ciabatta.','Beurre à l’ail, sauce tomate à la crème, fromage jeune fondu et crevettes dans une ciabatta.','Garlic butter with creamy tomato sauce, melted young cheese and shrimps in a ciabatta.')}]},
+ {id:'salads',h:T('Salads','Salades','Salads'),items:[
+  {id:'caesar',n:T('Chicken Caesar salad','Salade César au poulet','Chicken Caesar salad'),p:13.5,g:['kip'],d:T('Romaine sla, kipfilet, gekookt ei, Parmezaanse kaas, croutons en toast met pesto, olijfolie en Vienique-saus.','Laitue romaine, filet de poulet, œuf dur, parmesan, croûtons et toast au pesto, huile d’olive et sauce Vienique.','Romaine lettuce, chicken breast, boiled egg, Parmesan, croutons and toast with pesto, olive oil and Vienique sauce.')}]},
+ {id:'wraps',h:T('Wraps'),items:[
+  {id:'caesarw',n:T('Chicken Caesar wrap','Wrap César au poulet','Chicken Caesar wrap'),p:12.5,s:CR,d:T('Romaine sla met krokante kipfilet, Parmezaanse kaas, croutons en Vienique-saus.','Laitue romaine, filet de poulet croustillant, parmesan, croûtons et sauce Vienique.','Romaine lettuce with crispy chicken breast, Parmesan, croutons and Vienique sauce.')},
+  {id:'thai',n:T('Thai shrimp wrap','Wrap thaï aux crevettes','Thai shrimp wrap'),p:13.5,s:CR,d:T('Garnalen met taugé, sla, gebakken ui, paprika, ui en Vienique-saus.','Crevettes, pousses de soja, salade, oignons frits, poivron, oignon et sauce Vienique.','Shrimps with bean sprouts, lettuce, fried onion, bell pepper, onion and Vienique sauce.')}]}
+]},
+{id:'diner',art:'burger',t:T('Loaded fries · Diner · Burgers','Loaded fries · Dîner · Burgers','Loaded fries · Dinner · Burgers'),tab:T('Fries & diner','Fries & dîner','Fries & dinner'),cats:[
+ {id:'loaded',g:['lf'],gd:'foot',weet:1,h:T('Loaded fries'),items:[
+  {id:'lf-chk',n:T('Loaded fries – Chicken','Loaded fries – Poulet','Loaded fries – Chicken'),p:14,d:T('Boerenfrites met krokante kip, cheddarkaas, jonge kaas, gebakken ui, lente-ui, jalapeños en Vienique-saus.','Frites rustiques, poulet croustillant, cheddar, fromage jeune, oignons frits, oignons nouveaux, jalapeños et sauce Vienique.','Rustic fries with crispy chicken, cheddar, young cheese, fried onion, spring onion, jalapeños and Vienique sauce.')},
+  {id:'lf-ter',n:T('Loaded fries – Chicken teriyaki','Loaded fries – Poulet teriyaki','Loaded fries – Chicken teriyaki'),p:14.5,d:T('Boerenfrites met gebakken kipfilet in teriyaki-saus, sesamzaad, cheddarkaas, jonge kaas, gebakken ui, lente-ui, jalapeños en Vienique-saus.','Frites rustiques, filet de poulet sauté sauce teriyaki, sésame, cheddar, fromage jeune, oignons frits, oignons nouveaux, jalapeños et sauce Vienique.','Rustic fries with pan-fried chicken in teriyaki sauce, sesame, cheddar, young cheese, fried onion, spring onion, jalapeños and Vienique sauce.')},
+  {id:'lf-shr',n:T('Loaded fries – Shrimp','Loaded fries – Crevettes','Loaded fries – Shrimp'),p:15,d:T('Boerenfrites met garnalen, cheddarkaas, jonge kaas, gebakken ui, lente-ui, jalapeños en Vienique-saus.','Frites rustiques, crevettes, cheddar, fromage jeune, oignons frits, oignons nouveaux, jalapeños et sauce Vienique.','Rustic fries with shrimps, cheddar, young cheese, fried onion, spring onion, jalapeños and Vienique sauce.')}]},
+ {id:'panini',h:T('Panini’s','Paninis','Paninis'),items:[
+  {id:'pan-chk',n:T('Panini chicken','Panini poulet','Panini chicken'),p:15,s:BF,d:T('Gebakken kipfilet, paprika, ui en champignons met jonge kaas en Vienique-saus.','Filet de poulet sauté, poivron, oignon et champignons, fromage jeune et sauce Vienique.','Pan-fried chicken breast, bell pepper, onion and mushrooms with young cheese and Vienique sauce.')},
+  {id:'pan-shr',n:T('Panini shrimp','Panini crevettes','Panini shrimp'),p:16,s:BF,d:T('Gebakken garnalen, paprika, ui en champignons met jonge kaas en Vienique-saus.','Crevettes sautées, poivron, oignon et champignons, fromage jeune et sauce Vienique.','Pan-fried shrimps, bell pepper, onion and mushrooms with young cheese and Vienique sauce.')}]},
+ {id:'burgers',h:T('Burgers'),items:[
+  {id:'smash',n:T('Smashburger'),p:14.5,s:BF,d:T('Dubbele beefpatty, gekarameliseerde ui, augurk, tomaat en cheddarkaas, mosterd & ketchup.','Double steak haché de bœuf, oignons caramélisés, cornichon, tomate et cheddar, moutarde & ketchup.','Double beef patty, caramelised onion, pickle, tomato and cheddar, mustard & ketchup.')},
+  {id:'chkburg',n:T('Chicken burger','Burger poulet','Chicken burger'),p:13.5,s:BF,d:T('Kipburger met kropsla, cheddarkaas, tomaat, ui en Vienique-saus.','Burger de poulet, laitue, cheddar, tomate, oignon et sauce Vienique.','Chicken burger with lettuce, cheddar, tomato, onion and Vienique sauce.')}]},
+ {id:'diner',win:'pm',note:'pm',h:T('Diner','Dîner','Dinner'),items:[
+  {id:'hetekip',n:T('Hete kip','Poulet piquant','Hot chicken'),p:17.5,s:KS,g:['rf'],d:T('Kipfilet, gebakken in chilisaus, uien, paprika en champignons.','Filet de poulet sauté à la sauce chili, oignons, poivrons et champignons.','Chicken breast pan-fried in chilli sauce, onions, peppers and mushrooms.')},
+  {id:'roomkaas',n:T('Kipfilet met roomkaas','Filet de poulet au fromage frais','Chicken breast with cream cheese'),p:19.5,s:KS,g:['rf'],d:T('Kipfilet gevuld met roomkaas & spinazie, pesto.','Filet de poulet farci au fromage frais & épinards, pesto.','Chicken breast stuffed with cream cheese & spinach, pesto.')},
+  {id:'steak',n:T('Steak [entrecôte 250 gr]','Steak [entrecôte 250 g]','Steak [rib-eye 250 g]'),p:22.5,g:['rf'],s:T('Geserveerd met gebakken groente en koolsla.','Servie avec des légumes sautés et du coleslaw.','Served with sautéed vegetables and coleslaw.'),d:T('Gebakken entrecôte met Vienique-saus.','Entrecôte poêlée, sauce Vienique.','Pan-fried rib-eye with Vienique sauce.')},
+  {id:'alfredo',n:T('Pasta alfredo'),p:15.5,g:['pasta','garn'],d:T('Kipfilet met romige alfredosaus, Parmezaanse kaas, knoflook en peterselie.','Filet de poulet, sauce alfredo crémeuse, parmesan, ail et persil.','Chicken breast with creamy alfredo sauce, Parmesan, garlic and parsley.')},
+  {id:'pesto',n:T('Pasta pesto'),p:15.5,g:['pasta','garn'],d:T('Kipfilet met roomsaus, Parmezaanse kaas, uien en spinazie.','Filet de poulet, sauce à la crème, parmesan, oignons et épinards.','Chicken breast with cream sauce, Parmesan, onions and spinach.')}]},
+ {id:'sides',h:T('Sides','Snacks','Sides'),items:[
+  {id:'teri',n:T('Teriyaki kipspiesjes [3 pieces]','Brochettes de poulet teriyaki [3 pièces]','Teriyaki chicken skewers [3 pieces]'),p:7.5},
+  {id:'dyna',n:T('Dynamite shrimps'),p:10},
+  {id:'nachos',n:T('Nacho’s','Nachos','Nachos'),p:9.5,d:T('Nacho’s met jonge kaas/cheddarkaas, crème fraîche, salsa-saus & guacamole.','Nachos, fromage jeune/cheddar, crème fraîche, sauce salsa & guacamole.','Nachos with young cheese/cheddar, crème fraîche, salsa & guacamole.')},
+  {id:'bitter',n:T('Bitterballen [rund]','Bitterballen [bœuf]','Bitterballen [beef]'),p:5.5,d:T('Wordt geserveerd met mosterd.','Servies avec de la moutarde.','Served with mustard.')},
+  {id:'garnkrok',n:T('Garnalenkroketten','Croquettes de crevettes','Shrimp croquettes'),p:6.5,d:T('Wordt geserveerd met onze Vienique-saus.','Servies avec notre sauce Vienique.','Served with our Vienique sauce.')}]},
+ {id:'frites',h:T('Frites','Frites','Fries'),items:[
+  {id:'truffel',n:T('Truffel friet','Frites à la truffe','Truffle fries'),p:6.5,g:['zoet'],d:T('Boerenfriet met truffelmayo & Parmezaanse kaas.','Frites rustiques, mayo à la truffe & parmesan.','Rustic fries with truffle mayo & Parmesan.')},
+  {id:'boerfr',n:T('Boerenfriet','Frites rustiques','Rustic fries'),p:4,d:T('Boerenfriet, geserveerd met saus.','Frites rustiques, servies avec une sauce.','Rustic fries, served with a sauce.')},
+  {id:'zoetfr',n:T('Zoete friet','Frites de patate douce','Sweet potato fries'),p:5.5,d:T('Zoete friet, geserveerd met sriracha-mayo.','Frites de patate douce, servies avec une mayo sriracha.','Sweet potato fries, served with sriracha mayo.')}]},
+ {id:'kids',h:T('Kids','Enfants','Kids'),items:[
+  {id:'kburg',n:T('Kids burger','Burger enfant','Kids burger'),p:9,d:T('Smashed burger met ketchup, friet en saus.','Smash burger au ketchup, frites et sauce.','Smashed burger with ketchup, fries and sauce.')},
+  {id:'fingers',n:T('Chicken fingers'),p:8.5,d:T('Krokante kipfilet met friet en saus.','Filet de poulet croustillant, frites et sauce.','Crispy chicken breast with fries and sauce.')},
+  {id:'kpanc',n:T('Kids pancake','Pancake enfant','Kids pancake'),p:8,d:T('Pancake met Nutella en aardbeien en poedersuiker.','Pancake au Nutella, fraises et sucre impalpable.','Pancake with Nutella, strawberries and icing sugar.')}]}
+]},
+{id:'drank',art:'mojito',t:T('Drankkaart','Boissons','Drinks'),tab:T('Drankkaart','Boissons','Drinks'),cats:[
+ {id:'fresh',h:T('Fresh drinks','Boissons fraîches','Fresh drinks'),items:[
+  {id:'red',n:T('Red Smoothie'),p:7,d:T('Aardbei, rood fruit','Fraise, fruits rouges','Strawberry, red fruit')},
+  {id:'yellow',n:T('Yellow Smoothie'),p:7,d:T('Mango, banaan','Mangue, banane','Mango, banana')},
+  {id:'jus',n:T('Verse Jus d’Orange','Jus d’orange frais','Fresh orange juice'),p:5}]},
+ {id:'mocktails',g:['rb'],gd:'foot',h:T('Mocktails'),items:[
+  {id:'mo-cl',n:T('Classic Mojito'),p:7,d:T('Limoen, munt, Sprite, ijs','Citron vert, menthe, Sprite, glace','Lime, mint, Sprite, ice')},
+  {id:'mo-st',n:T('Strawberry Mojito'),p:7,d:T('Aardbei, limoen, munt, Sprite, ijs','Fraise, citron vert, menthe, Sprite, glace','Strawberry, lime, mint, Sprite, ice')},
+  {id:'mo-pa',n:T('Passionfruit Mojito'),p:8,d:T('Passievrucht, limoen, munt, Sprite, ijs','Fruit de la passion, citron vert, menthe, Sprite, glace','Passion fruit, lime, mint, Sprite, ice')}]},
+ {id:'coffee',g:['sir','hav','shot'],gd:'grid',h:T('Coffee','Cafés','Coffee'),items:[
+  {id:'esp',n:T('Espresso'),p:3},{id:'dbl',n:T('Double Espresso'),p:3.5},{id:'amer',n:T('Americano'),p:3.5},{id:'capp',n:T('Cappuccino'),p:3.9},{id:'lm',n:T('Latte Macchiato'),p:4.1},{id:'cm',n:T('Caramel Macchiato'),p:4.6},{id:'fw',n:T('Flat White'),p:4.3}]},
+ {id:'iced',g:['sir','melk','shot'],gd:'grid',h:T('Iced Coffee','Cafés glacés','Iced coffee'),items:[
+  {id:'il',n:T('Iced Latte'),p:5},{id:'isl',n:T('Iced Spanish Latte'),p:6.5}]},
+ {id:'matcha',g:['smaak','melk'],gd:'grid',one:1,h:T('Matcha'),items:[
+  {id:'mw',n:T('Matcha Latte (warm)','Matcha Latte (chaud)','Matcha Latte (hot)'),p:5},{id:'mi',n:T('Matcha Latte (iced)','Matcha Latte (glacé)','Matcha Latte (iced)'),p:6}]},
+ {id:'tea',h:T('Tea & hot drinks','Thés & boissons chaudes','Tea & hot drinks'),items:[
+  {id:'moroc',n:T('Moroccan Tea','Thé marocain','Moroccan tea'),p:4},{id:'ginger',n:T('Ginger Lemon Tea','Thé gingembre citron','Ginger lemon tea'),p:3.8},{id:'english',n:T('English Tea','Thé anglais','English tea'),p:3.2},{id:'choco',n:T('Warme Choco (slagroom)','Chocolat chaud (chantilly)','Hot chocolate (whipped cream)'),p:4}]},
+ {id:'soft',h:T('Soft drinks','Softs','Soft drinks'),items:[
+  {id:'cola',n:T('Coca-Cola'),p:3.5},{id:'zero',n:T('Coca-Cola Zero'),p:3.5},{id:'fanta',n:T('Fanta'),p:3.5},{id:'it-p',n:T('Ice Tea Peach'),p:3.5},{id:'it-g',n:T('Ice Tea Green'),p:3.5},{id:'it-l',n:T('Ice Tea Sparkling Lemon'),p:3.5},{id:'spab',n:T('Spa Blauw','Spa Blauw (eau plate)','Spa Blauw (still water)'),p:3.5},{id:'spar',n:T('Spa Rood','Spa Rood (eau pétillante)','Spa Rood (sparkling water)'),p:3.5},{id:'fristi',n:T('Fristi'),p:3.8},{id:'cecemel',n:T('Cécémel'),p:3.8},{id:'redbull',n:T('Red Bull'),p:4}]},
+ {id:'dessert',dessert:1}
+]}
+];
+
+const IDX={};
+for(const p of PAGES)for(const c of p.cats)for(const it of (c.items||[]))IDX[it.id]={it,c,p};
+const gkeys=e=>[...(e.c.g||[]),...(e.it.g||[])];
+const store={
+ get(k,d){try{const v=localStorage.getItem('vnq_'+k);return v?JSON.parse(v):d}catch(e){return d}},
+ set(k,v){try{localStorage.setItem('vnq_'+k,JSON.stringify(v))}catch(e){}}
+};
+let lang='nl',table=null,sel=[],cur={page:PAGES[0].id,cat:PAGES[0].cats[0].id},lock=0,sh=null,openEl=null,lastFocus=null,armed=0,tt=0;
+
+/* ---------- menu rendering ---------- */
+function rowHTML(it){
+  const L=lang,u=UI[L],n=count(it.id);
+  const lines=(it.g||[]).map(k=>G[k]).filter(g=>!g.hide).map(g=>g.t==='one'
+    ?`<span class="op"><b>${esc(u.choice)}:</b> ${g.o.map(o=>esc(o.l[L])).join(' | ')}</span>`
+    :`<span class="op"><b>${esc(u.optional)}:</b> ${g.o.map(o=>esc(o.l[L])+' +'+num(o.p)).join(' | ')}</span>`).join('');
+  return `<li class="row"><button class="open" type="button" data-o="${it.id}"><span class="nm">${esc(it.n[L])}</span><span class="pr">${num(it.p)}</span>`+
+    (it.d?`<span class="ds">${esc(it.d[L])}</span>`:'')+(it.s?`<span class="nt">${esc(it.s[L])}</span>`:'')+lines+
+    `</button><button class="add" type="button" data-a="${it.id}" aria-label="${esc(u.addTo+': '+it.n[L])}"${n?` data-n="${n}"`:''}>${PLUS}</button></li>`;
+}
+function extraHTML(c){
+  if(!c.g)return '';
+  const L=lang,u=UI[L],gs=c.g.map(k=>G[k]);
+  if(c.gd==='tag')return gs.map(g=>g.o.map(o=>{const w=o.l[L].split(' ');return `<p class="tag"><i>${esc(w[0])}</i> <b>${esc(w.slice(1).join(' '))}</b> +${num(o.p)}</p>`}).join('')).join('');
+  if(c.gd==='foot')return `<p class="foot"><b>${esc(u.optional)}:</b> ${gs.flatMap(g=>g.o).map(o=>esc(o.l[L])+' +'+num(o.p)).join(' &nbsp;|&nbsp; ')}</p>`;
+  return `<div class="xg${c.one?' one':''}">${gs.map(g=>`<div><b>${esc(g.l[L])}${g.nc?'':':'}</b><span>${g.o.map(o=>esc(o.l[L])).join(g.o.length>2?' | ':' / ')}</span><span>+${num(g.o[0].p)}</span></div>`).join('')}</div>`;
+}
+function catHTML(c,p){
+  const L=lang,u=UI[L];
+  if(c.dessert)return `<section class="cat des" id="c-${c.id}" data-p="${p.id}"><svg class="art" viewBox="0 0 120 90" aria-hidden="true"><use href="#a-cloche"/></svg><h3 class="h serif"><span>${esc(u.dessertH)}</span></h3><p>${esc(u.dessertP)}</p></section>`;
+  const cmp=c.items.every(it=>!it.d);
+  const body=`<h3 class="h serif"><span>${esc(c.h[L])}</span></h3><ul class="items${cmp?' cmp':''}">${c.items.map(rowHTML).join('')}</ul>${extraHTML(c)}`+
+    (c.weet?`<div class="weet"><b>${esc(u.weetje)}</b>${u.weetT.map(t=>`<p>${esc(t)}</p>`).join('')}</div>`:'')+
+    (c.note?`<p class="win">${esc(u['note_'+c.note])}</p>`:'');
+  return `<section class="cat" id="c-${c.id}" data-p="${p.id}">${c.box?`<div class="box">${body}</div>`:body}</section>`;
+}
+function pageHTML(p){
+  return `<section class="page" id="p-${p.id}" data-p="${p.id}"><h2 class="pt">${esc(p.t[lang])}</h2><div class="card"><div class="in">`+
+    `<svg class="art" viewBox="0 0 120 90" aria-hidden="true"><use href="#a-${p.art}"/></svg>`+
+    p.cats.map(c=>catHTML(c,p)).join('<div class="rule" aria-hidden="true"></div>')+
+    `<svg class="sig" viewBox="0 0 142 58.94" aria-hidden="true"><use href="#logo"/></svg></div></div></section>`;
+}
+const spy=new IntersectionObserver(es=>{
+  if(Date.now()<lock)return;
+  for(const e of es)if(e.isIntersecting)setActive(e.target.dataset.p,e.target.id.slice(2));
+},{rootMargin:'-120px 0px -58% 0px'});
+function render(){
+  $('#menu').innerHTML=PAGES.map(pageHTML).join('');
+  spy.disconnect();
+  $$('.cat').forEach(el=>spy.observe(el));
+  nav();
+}
+function nav(){
+  $('#tabs').innerHTML=PAGES.map(p=>`<button class="tab" type="button" data-tab="${p.id}" aria-current="${p.id===cur.page}">${esc(p.tab[lang])}</button>`).join('');
+  const p=PAGES.find(x=>x.id===cur.page);
+  $('#chips').innerHTML=p.cats.map(c=>`<button class="chip" type="button" data-c="${c.id}" aria-current="${c.id===cur.cat}">${esc(c.dessert?UI[lang].dessertC:c.h[lang])}</button>`).join('');
+}
+function setActive(pid,cid){
+  if(pid!==cur.page){cur.page=pid;cur.cat=cid;nav()}
+  else if(cid!==cur.cat){cur.cat=cid;$$('.chip').forEach(b=>b.setAttribute('aria-current',String(b.dataset.c===cid)))}
+  const ch=$(`.chip[data-c="${cid}"]`),row=$('#chips');
+  if(ch&&row)row.scrollTo({left:ch.offsetLeft-row.clientWidth/2+ch.offsetWidth/2,behavior:RM?'auto':'smooth'});
+}
+function jump(el){if(!el)return;lock=Date.now()+900;el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})}
+
+/* ---------- texts and language ---------- */
+function texts(){
+  const u=UI[lang],H=new Date().getHours();
+  document.documentElement.lang=lang;
+  $$('[data-t]').forEach(el=>{el.textContent=u[el.dataset.t]});
+  $$('[data-ta]').forEach(el=>el.setAttribute('aria-label',u[el.dataset.ta]));
+  $$('.lang button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===lang)));
+  $('#wel').textContent=table?u.welT.replace('{n}',table):u.wel;
+  $('#svcAm').classList.toggle('now',H>=6&&H<14);
+  $('#svcPm').classList.toggle('now',H>=16);
+}
+function setLang(l){
+  if(!UI[l]||l===lang)return;
+  const keep=window.scrollY>$('.hero').offsetHeight?cur.cat:null;
+  lang=l;store.set('lang',l);texts();render();renderSel();
+  if(keep){lock=Date.now()+500;const el=$('#c-'+keep);if(el)el.scrollIntoView({block:'start'})}
+}
+
+/* ---------- selection ---------- */
+const count=id=>sel.reduce((a,l)=>a+(l.id===id?l.q:0),0);
+function unit(l){
+  let p=IDX[l.id].it.p;
+  for(const g in l.o)for(const oid of l.o[g]){const o=(G[g]?G[g].o:[]).find(x=>x.id===oid);if(o&&o.p)p+=o.p}
+  return p;
+}
+function summary(l,L){
+  const e=IDX[l.id],out=[];
+  for(const gk of gkeys(e)){
+    const g=G[gk];
+    for(const oid of (l.o[gk]||[])){const o=g.o.find(x=>x.id===oid);if(o)out.push(g.pre?`${g.l[L]}: ${o.l[L]}`:g.t==='one'?o.l[L]:'+ '+o.l[L])}
+  }
+  if(l.m)out.push('“'+l.m+'”');
+  return out.join(', ');
+}
+function save(){store.set('sel',{at:Date.now(),l:sel})}
+function addLine(id,o,q,m){
+  m=(m||'').trim().slice(0,80);
+  const k=id+'|'+Object.keys(o).sort().map(g=>g+':'+o[g].slice().sort().join('+')).join(';')+'|'+m;
+  const ex=sel.find(l=>l.k===k);
+  if(ex)ex.q+=q;else sel.push({k,id,o,q,m});
+  save();renderSel();counts();
+}
+function counts(){$$('.add[data-a]').forEach(b=>{const n=count(b.dataset.a);if(n)b.setAttribute('data-n',n);else b.removeAttribute('data-n')})}
+function renderSel(){
+  const L=lang,u=UI[L],n=sel.reduce((a,l)=>a+l.q,0),tot=sel.reduce((a,l)=>a+unit(l)*l.q,0);
+  $('#bar').classList.toggle('on',n>0);
+  $('#barC').textContent=n;$('#barT').textContent=eur(tot);$('#selTot').textContent=eur(tot);
+  $('#tgrid').innerHTML=Array.from({length:12},(_,i)=>`<button type="button" data-tb="${i+1}" aria-pressed="${table===i+1}">${i+1}</button>`).join('');
+  $('#lines').innerHTML=sel.length?sel.map((l,i)=>{const s=summary(l,L);return `<li class="ln"><div><div class="ln-n">${esc(IDX[l.id].it.n[L])}</div>${s?`<div class="ln-o">${esc(s)}</div>`:''}</div>`+
+    `<div class="ln-r"><span class="ln-p">${eur(unit(l)*l.q)}</span><div class="step sm"><button type="button" data-lm="${i}" aria-label="${esc(u.less)}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button><output>${l.q}</output><button type="button" data-lp="${i}" aria-label="${esc(u.more)}">${PLUS}</button></div></div></li>`}).join('')
+    :`<li class="empty">${esc(u.empty)}</li>`;
+  $('#selShow').disabled=!sel.length;
+  $('#selClear').disabled=!sel.length;
+  armed=0;$('#selClear').textContent=u.clear;
+}
+function showStaff(){
+  const L=lang,d=new Date(),hm=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  $('#stT').textContent=table?'Tafel '+table:'Selectie';
+  $('#stM').textContent=hm+' · '+sel.reduce((a,l)=>a+l.q,0)+' st.';
+  $('#stL').innerHTML=sel.map(l=>{const it=IDX[l.id].it,s=summary(l,'nl'),alt=L!=='nl'&&it.n[L]!==it.n.nl?it.n[L]:'';
+    return `<li><span class="st-q">${l.q}×</span><span class="st-n">${esc(it.n.nl)}</span><span class="st-p">${eur(unit(l)*l.q)}</span>${s||alt?`<span class="st-o">${esc([s,alt].filter(Boolean).join(' — '))}</span>`:''}</li>`}).join('');
+  $('#stTot').textContent=eur(sel.reduce((a,l)=>a+unit(l)*l.q,0));
+  const st=$('#staff');close(true);st.classList.add('on');st.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  setTimeout(()=>$('#stBack').focus({preventScroll:true}),30);
+}
+
+/* ---------- dish sheet ---------- */
+function openItem(id){
+  const e=IDX[id],L=lang,u=UI[L],it=e.it,H=new Date().getHours();
+  sh={id,o:{},q:1};
+  const warn=e.c.win==='am'&&(H>=14||H<6)?u.note_am:e.c.win==='pm'&&H<16?u.note_pm:'';
+  $('#shBody').innerHTML=(it.img?`<img class="sh-img" src="${esc(it.img)}" alt="">`:'')+
+    `<h2 class="sh-n serif" id="shName">${esc(it.n[L])}</h2><div class="sh-p">${num(it.p)}</div>`+
+    (it.d?`<p class="sh-d">${esc(it.d[L])}</p>`:'')+(it.s?`<p class="sh-s">${esc(it.s[L])}</p>`:'')+(warn?`<p class="sh-w">${esc(warn)}</p>`:'')+
+    gkeys(e).map(gk=>{const g=G[gk],type=g.t==='multi'?'checkbox':'radio';
+      return `<fieldset class="grp" data-g="${gk}"><legend>${esc(g.l[L])}<small>${esc(g.t==='one'?u.pickOne:g.t==='max1'?u.pickMax:u.optional)}</small></legend>`+
+        g.o.map(o=>`<label class="opt"><input type="${type}" name="g_${gk}" value="${o.id}" data-k="${g.t}"><i></i><span>${esc(o.l[L])}</span>${o.p?`<em>+${num(o.p)}</em>`:''}</label>`).join('')+`</fieldset>`}).join('')+
+    `<div class="memo"><label for="shMemo">${esc(u.memo)}</label><input id="shMemo" type="text" maxlength="80" autocomplete="off" placeholder="${esc(u.memoPh)}"></div>`;
+  updSheet();show('#sheet');
+}
+function missing(){const e=IDX[sh.id];return gkeys(e).filter(gk=>G[gk].t==='one'&&!(sh.o[gk]||[]).length)}
+function updSheet(){
+  const e=IDX[sh.id],u=UI[lang],miss=missing(),p=unit({id:sh.id,o:sh.o});
+  $('#shQ').textContent=sh.q;
+  const b=$('#shAdd');
+  b.setAttribute('aria-disabled',String(miss.length>0));
+  b.innerHTML=miss.length?`<span>${esc(u.makeChoice)}</span>`:`<span>${esc(u.add)}</span><span>${eur(p*sh.q)}</span>`;
+  $$('#shBody .grp').forEach(f=>f.classList.toggle('need',f.classList.contains('tried')&&miss.includes(f.dataset.g)));
+}
+function quick(id){
+  const e=IDX[id];
+  if(gkeys(e).some(k=>G[k].t==='one')){openItem(id);return}
+  addLine(id,{},1,'');toast(UI[lang].added+' · '+e.it.n[lang]);
+}
+
+/* ---------- overlays ---------- */
+function show(s){
+  lastFocus=document.activeElement;openEl=$(s);
+  $('#scrim').classList.add('on');openEl.classList.add('on');openEl.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  setTimeout(()=>{const x=openEl&&openEl.querySelector('.x');if(x)x.focus({preventScroll:true})},60);
+}
+function close(keepLock){
+  if(!openEl)return;
+  openEl.classList.remove('on');openEl.setAttribute('aria-hidden','true');openEl=null;
+  $('#scrim').classList.remove('on');
+  if(!keepLock)document.body.style.overflow='';
+  if(lastFocus&&lastFocus.focus&&!keepLock)lastFocus.focus({preventScroll:true});
+}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1900)}
+
+/* ---------- events ---------- */
+document.addEventListener('click',ev=>{
+  const b=ev.target.closest('button,#scrim');if(!b)return;
+  const d=b.dataset;
+  if(b.id==='scrim'||'close' in d)close();
+  else if(d.o)openItem(d.o);
+  else if(d.a)quick(d.a);
+  else if(d.tab){const p=PAGES.find(x=>x.id===d.tab);setActive(p.id,p.cats[0].id);jump($('#p-'+p.id))}
+  else if(d.c){setActive(cur.page,d.c);jump($('#c-'+d.c))}
+  else if(d.j){const p=PAGES.find(x=>x.cats.some(c=>c.id===d.j));setActive(p.id,d.j);jump($('#c-'+d.j))}
+  else if(d.l)setLang(d.l);
+  else if(d.tb){table=+d.tb;store.set('table',{n:table,at:Date.now()});texts();renderSel()}
+  else if(d.lm||d.lp){const i=+(d.lm||d.lp),l=sel[i];if(!l)return;l.q+=d.lp?1:-1;if(l.q<1)sel.splice(i,1);save();renderSel();counts()}
+  else if(b.id==='shMinus'){sh.q=Math.max(1,sh.q-1);updSheet()}
+  else if(b.id==='shPlus'){sh.q=Math.min(20,sh.q+1);updSheet()}
+  else if(b.id==='shAdd'){
+    const miss=missing();
+    if(miss.length){miss.forEach(g=>{const f=$(`#shBody .grp[data-g="${g}"]`);if(f)f.classList.add('tried')});updSheet();const f=$(`#shBody .grp[data-g="${miss[0]}"]`);if(f)f.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});return}
+    const it=IDX[sh.id].it;addLine(sh.id,sh.o,sh.q,$('#shMemo').value);close();toast(UI[lang].added+' · '+it.n[lang]);
+  }
+  else if(b.id==='bar'){renderSel();show('#sel')}
+  else if(b.id==='selShow'){if(sel.length)showStaff()}
+  else if(b.id==='selClear'){
+    if(armed&&Date.now()-armed<3500){sel=[];save();renderSel();counts()}
+    else{armed=Date.now();b.textContent=UI[lang].clearSure}
+  }
+  else if(b.id==='stBack'){const st=$('#staff');st.classList.remove('on');st.setAttribute('aria-hidden','true');renderSel();show('#sel')}
+});
+$('#shBody').addEventListener('click',ev=>{
+  const inp=ev.target.closest('input');if(!inp||!sh)return;
+  const gk=inp.name.slice(2),was=sh.o[gk]||[];
+  if(inp.type==='radio'){if(inp.dataset.k==='max1'&&was[0]===inp.value){inp.checked=false;sh.o[gk]=[]}else sh.o[gk]=[inp.value]}
+  else sh.o[gk]=$$(`#shBody input[name="g_${gk}"]:checked`).map(x=>x.value);
+  if(!sh.o[gk].length)delete sh.o[gk];
+  updSheet();
+});
+document.addEventListener('keydown',ev=>{
+  if(ev.key!=='Escape')return;
+  if($('#staff').classList.contains('on'))$('#stBack').click();else close();
+});
+
+/* ---------- start ---------- */
+function readTable(){
+  let n=null;
+  const h=location.hash.match(/^#(?:tafel|table|t)-?(\d{1,2})$/i);
+  if(h)n=+h[1];
+  else{try{const q=new URLSearchParams(location.search);n=+(q.get('tafel')||q.get('table')||q.get('t'))||null}catch(e){}}
+  if(n>=1&&n<=99){store.set('table',{n,at:Date.now()});return n}
+  const s=store.get('table',null);
+  return s&&Date.now()-s.at<4*3600e3?s.n:null;
+}
+function start(data){
+  data=data||{};
+  let q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+  const nav0=(navigator.language||'nl').slice(0,2).toLowerCase();
+  lang=[data.lang,q,store.get('lang',null),nav0].find(x=>x&&UI[x])||'nl';
+  table=data.table||readTable();
+  const s=store.get('sel',null);
+  sel=(data.sel||(s&&Date.now()-s.at<6*3600e3?s.l:[])||[]).filter(l=>l&&IDX[l.id]&&l.q>0);
+  texts();render();renderSel();
+}
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({lang,table,sel}));
+if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data);
+}
+</script>
+</body>
+</html>
